@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CareerConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f7fb;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #172554;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 75px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            box-shadow: 0 3px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .logo {
+            color: #101d3a;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar nav a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .navbar nav a:hover {
+            color: #2563eb;
+        }
+
+        /* LOGIN SECTION */
+
+        .auth-section {
+            min-height: calc(100vh - 75px);
+            padding: 55px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 510px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: #ffffff;
+            border: 1px solid #e5eaf2;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+        }
+
+        /* LEFT PANEL */
+
+        .login-side {
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(145deg, #101d3a, #173d79 65%, #2563eb);
+            color: #ffffff;
+        }
+
+        .side-brand {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .side-brand span {
+            color: #93c5fd;
+        }
+
+        .side-content {
+            margin: 45px 0;
+        }
+
+        .side-tag {
+            display: inline-block;
+            padding: 8px 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.10);
+            color: #dbeafe;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .side-content h2 {
+            color: #ffffff;
+            font-size: 32px;
+            line-height: 1.3;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .side-content h2 span {
+            color: #93c5fd;
+        }
+
+        .side-content p {
+            color: #dbeafe;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .side-footer {
+            color: #bfdbfe;
+            font-size: 11px;
+        }
+
+        /* FORM PANEL */
+
+        .login-form-panel {
+            padding: 55px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 14px;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .login-form-panel h1 {
+            color: #101d3a;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+
+        .auth-description {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 27px;
+        }
+
+        /* FLASH MESSAGE */
+
+        .flash-message {
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 8px;
+            color: #be123c;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 14px;
+            border: 1px solid #dbe3ee;
+            border-radius: 9px;
+            outline: none;
+            background: #f8fafc;
+            color: #172554;
+            font-family: inherit;
+            font-size: 12px;
+            transition: 0.2s ease;
+        }
+
+        .form-group input:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* BUTTON */
+
+        .login-btn {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 5px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.20);
+        }
+
+        .auth-link {
+            margin-top: 25px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .auth-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 19px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #2563eb;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .login-container {
+                max-width: 470px;
+                grid-template-columns: 1fr;
+            }
+
+            .login-side {
+                padding: 27px;
+            }
+
+            .side-content {
+                margin: 28px 0;
+            }
+
+            .side-content h2 {
+                font-size: 26px;
+            }
+
+            .login-form-panel {
+                padding: 35px 27px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .login-form-panel {
+                padding: 30px 20px;
+            }
+
+            .login-form-panel h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">Career<span>Connect</span></div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </nav>
+
+    </header>
+
+    <!-- LOGIN SECTION -->
+
+    <section class="auth-section">
+
+        <div class="login-container">
+
+            <!-- LEFT INFORMATION PANEL -->
+
+            <div class="login-side">
+
+                <div class="side-brand">
+                    Career<span>Connect.</span>
+                </div>
+
+                <div class="side-content">
+
+                    <p class="side-tag">WELCOME TO CAREERCONNECT</p>
+
+                    <h2>
+                        Your Future Starts <span>With One Login.</span>
+                    </h2>
+
+                    <p>
+                        Access your account, explore internship opportunities
+                        and keep moving towards your dream career.
+                    </p>
+
+                </div>
+
+                <p class="side-footer">
+                    © 2026 CareerConnect. All Rights Reserved.
+                </p>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <div class="login-form-panel">
+
+                <div class="auth-icon">🔐</div>
+
+                <h1>Welcome Back!</h1>
+
+                <p class="auth-description">
+                    Login to your student account to continue your career journey.
+                </p>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="POST" action="{{ url_for('login') }}">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        Login to Account →
+                    </button>
+
+                </form>
+
+                <p class="auth-link">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">Register here</a>
+                </p>
+
+                <a href="{{ url_for('home') }}" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

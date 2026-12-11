@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | CareerConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #172554;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #101d3a;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-title {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 0 15px 10px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 14px 15px;
+            margin-bottom: 9px;
+            border-radius: 9px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #263b65;
+            color: white;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout {
+            display: block;
+            text-decoration: none;
+            padding: 13px 15px;
+            color: #fca5a5;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #3b2435;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            padding: 35px 40px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .profile-info p {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-info small {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(120deg, #172554, #2563eb);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.13);
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #dbeafe;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .browse-btn {
+            background: white;
+            color: #1d4ed8;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .browse-btn:hover {
+            background: #dbeafe;
+            transform: translateY(-2px);
+        }
+
+        /* FLASH MESSAGE */
+
+        .message {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            color: #1d4ed8;
+            padding: 14px 17px;
+            margin-bottom: 22px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* STATISTICS */
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            border: 1px solid #e8edf5;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .blue {
+            background: #dbeafe;
+        }
+
+        .yellow {
+            background: #fef3c7;
+        }
+
+        .green {
+            background: #dcfce7;
+        }
+
+        .red {
+            background: #fee2e2;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* APPLICATION TABLE */
+
+        .table-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 13px;
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .table-heading h3 {
+            font-size: 17px;
+        }
+
+        .table-heading span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 12px;
+            color: #64748b;
+            background: #f8fafc;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        td {
+            padding: 17px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .empty p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .nav-title {
+                margin-top: 8px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 12px;
+            }
+
+            .main {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                margin-bottom: 22px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .welcome {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .stats {
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-card h3 {
+                font-size: 23px;
+            }
+
+            .table-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% set counts = namespace(total=0, pending=0, approved=0, rejected=0) %}
+
+{% for application in applications %}
+    {% set counts.total = counts.total + 1 %}
+
+    {% if application.status == 'Pending' %}
+        {% set counts.pending = counts.pending + 1 %}
+    {% elif application.status == 'Approved' %}
+        {% set counts.approved = counts.approved + 1 %}
+    {% elif application.status == 'Rejected' %}
+        {% set counts.rejected = counts.rejected + 1 %}
+    {% endif %}
+{% endfor %}
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Career<span>Connect.</span>
+        </div>
+
+        <p class="nav-title">MENU</p>
+
+        <a href="{{ url_for('student_dashboard') }}" class="nav-link active">
+            ▦ &nbsp; Dashboard
+        </a>
+
+        <a href="{{ url_for('internships') }}" class="nav-link">
+            ◈ &nbsp; Explore Internships
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <p class="nav-title">ACCOUNT</p>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                ↪ &nbsp; Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h2>Student Dashboard</h2>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    {{ student_name[0]|upper }}
+                </div>
+
+                <div class="profile-info">
+                    <p>{{ student_name }}</p>
+                    <small>Student Account</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            <div>
+                <h1>Welcome back, {{ student_name }}! 👋</h1>
+
+                <p>
+                    Track your internship applications and stay updated
+                    on your career journey.
+                </p>
+            </div>
+
+            <a href="{{ url_for('internships') }}" class="browse-btn">
+                Explore Internships →
+            </a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <h2 class="section-title">Application Overview</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📄</div>
+                <h3>{{ counts.total }}</h3>
+                <p>Total Applications</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon yellow">⏳</div>
+                <h3>{{ counts.pending }}</h3>
+                <p>Pending Applications</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <h3>{{ counts.approved }}</h3>
+                <p>Approved Applications</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">✕</div>
+                <h3>{{ counts.rejected }}</h3>
+                <p>Rejected Applications</p>
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATION HISTORY -->
+
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <h3>My Internship Applications</h3>
+
+                <span>{{ counts.total }} Applications</span>
+
+            </div>
+
+            {% if applications %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Internship</th>
+                                <th>Status</th>
+                                <th>Applied Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for app in applications %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>{{ app.internship }}</strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="status {{ app.status|lower }}">
+                                            {{ app.status }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {% if app.applied_at %}
+                                            {{ app.applied_at.strftime('%d %b %Y') }}
+                                        {% else %}
+                                            Not Available
+                                        {% endif %}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+
+                    <div class="empty-icon">📋</div>
+
+                    <h3>No Applications Yet</h3>
+
+                    <p>
+                        You haven't applied for any internships.
+                        Start exploring opportunities today!
+                    </p>
+
+                    <a href="{{ url_for('internships') }}" class="browse-btn">
+                        Browse Internships →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <div class="footer">
+            © 2026 CareerConnect. All rights reserved.
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

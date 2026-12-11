@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerConnect | Build Your Future</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="cc-navbar">
+
+        <a href="{{ url_for('home') }}" class="cc-logo">
+            Career<span>Connect.</span>
+        </a>
+
+        <nav class="cc-nav">
+            <a href="{{ url_for('home') }}" class="cc-active">Home</a>
+            <a href="{{ url_for('internships') }}">Internships</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="cc-nav-btn">Get Started</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="cc-hero">
+
+        <div class="cc-hero-content">
+
+            <div class="cc-tag">
+                <span>✦</span> YOUR CAREER JOURNEY STARTS HERE
+            </div>
+
+            <h1>
+                Discover Opportunities.
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p class="cc-description">
+                Take the first step towards your dream career.
+                Explore exciting internships, develop your skills
+                and gain real-world experience with CareerConnect.
+            </p>
+
+            <div class="cc-hero-buttons">
+
+                <a href="{{ url_for('internships') }}" class="cc-primary-btn">
+                    Explore Internships <span>→</span>
+                </a>
+
+                <a href="{{ url_for('register') }}" class="cc-secondary-btn">
+                    Create Account
+                </a>
+
+            </div>
+
+            <div class="cc-trust">
+                <span>✓</span> Discover opportunities
+                <span>✓</span> Track applications
+                <span>✓</span> Build your future
+            </div>
+
+        </div>
+
+
+        <!-- HERO VISUAL CARD -->
+
+        <div class="cc-visual">
+
+            <div class="cc-visual-card">
+
+                <div class="cc-visual-top">
+                    <span class="cc-visual-icon">✦</span>
+                    <span class="cc-live">CAREER GROWTH</span>
+                </div>
+
+                <h2>Your Future Starts Today.</h2>
+
+                <p>
+                    Every opportunity is a new step
+                    towards your professional journey.
+                </p>
+
+                <div class="cc-progress">
+
+                    <div class="cc-progress-info">
+                        <span>Your Journey</span>
+                        <strong>Start Now</strong>
+                    </div>
+
+                    <div class="cc-progress-bar">
+                        <div></div>
+                    </div>
+
+                </div>
+
+                <div class="cc-visual-points">
+                    <div>✓ Explore opportunities</div>
+                    <div>✓ Develop your skills</div>
+                    <div>✓ Track your applications</div>
+                </div>
+
+            </div>
+
+            <div class="cc-floating-card">
+                <span>🚀</span>
+                <div>
+                    <strong>Dream Big</strong>
+                    <small>Start Your Journey</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="cc-intro">
+
+        <p class="cc-section-tag">WELCOME TO CAREERCONNECT</p>
+
+        <h2>Opportunities That Move<br>
+            <span>Your Career Forward.</span>
+        </h2>
+
+        <p>
+            CareerConnect helps students discover internship opportunities,
+            gain practical experience and take confident steps towards
+            their professional goals.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="cc-features">
+
+        <div class="cc-feature-card">
+
+            <div class="cc-feature-icon blue-icon">⌕</div>
+
+            <h3>Explore Opportunities</h3>
+
+            <p>
+                Discover internship opportunities
+                that match your interests and career goals.
+            </p>
+
+        </div>
+
+
+        <div class="cc-feature-card">
+
+            <div class="cc-feature-icon purple-icon">✧</div>
+
+            <h3>Develop Your Skills</h3>
+
+            <p>
+                Gain practical experience and improve
+                your technical and professional skills.
+            </p>
+
+        </div>
+
+
+        <div class="cc-feature-card">
+
+            <div class="cc-feature-icon green-icon">↗</div>
+
+            <h3>Track Your Progress</h3>
+
+            <p>
+                Keep track of your internship applications
+                and stay updated on their status.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="cc-how">
+
+        <div class="cc-section-heading">
+
+            <p class="cc-section-tag">SIMPLE PROCESS</p>
+
+            <h2>How CareerConnect Works</h2>
+
+            <p>
+                Your journey towards professional growth
+                starts with three simple steps.
+            </p>
+
+        </div>
+
+
+        <div class="cc-steps">
+
+            <div class="cc-step">
+
+                <div class="cc-step-number">01</div>
+
+                <div class="cc-step-icon">👤</div>
+
+                <h3>Create Your Account</h3>
+
+                <p>
+                    Register on CareerConnect
+                    and get started with your journey.
+                </p>
+
+            </div>
+
+
+            <div class="cc-step">
+
+                <div class="cc-step-number">02</div>
+
+                <div class="cc-step-icon">🔍</div>
+
+                <h3>Explore & Apply</h3>
+
+                <p>
+                    Discover internships and
+                    apply for opportunities that interest you.
+                </p>
+
+            </div>
+
+
+            <div class="cc-step">
+
+                <div class="cc-step-number">03</div>
+
+                <div class="cc-step-icon">📈</div>
+
+                <h3>Track Your Applications</h3>
+
+                <p>
+                    Visit your dashboard and
+                    monitor your application status.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cc-cta">
+
+        <div>
+
+            <p>YOUR NEXT CHAPTER STARTS HERE</p>
+
+            <h2>Ready to Take the Next Step?</h2>
+
+            <span>
+                Explore opportunities and start building
+                the career you have always dreamed of.
+            </span>
+
+        </div>
+
+        <a href="{{ url_for('internships') }}">
+            Explore Opportunities →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="cc-footer">
+
+        <div class="cc-footer-content">
+
+            <div>
+                <a href="{{ url_for('home') }}" class="cc-footer-logo">
+                    Career<span>Connect.</span>
+                </a>
+
+                <p>
+                    Connecting students with opportunities.
+                    Building tomorrow's professionals.
+                </p>
+            </div>
+
+            <div class="cc-footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('internships') }}">Internships</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+
+            </div>
+
+        </div>
+
+        <div class="cc-footer-bottom">
+            © 2026 CareerConnect. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

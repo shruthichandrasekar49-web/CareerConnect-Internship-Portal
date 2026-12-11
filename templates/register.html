@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | CareerConnect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #F5F7FB;
+            color: #172554;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #101D3A;
+        }
+
+        .logo span {
+            color: #2563EB;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .navbar nav a:hover {
+            color: #2563EB;
+        }
+
+        .register-section {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.10);
+        }
+
+        .register-info {
+            background: linear-gradient(145deg, #101D3A, #2563EB);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+        }
+
+        .register-info h2 {
+            font-size: 31px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .register-info p {
+            color: #DBEAFE;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .info-points {
+            margin-top: 32px;
+            display: grid;
+            gap: 17px;
+        }
+
+        .info-point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #F8FAFC;
+            font-size: 14px;
+        }
+
+        .info-point span {
+            font-size: 19px;
+        }
+
+        .register-form-area {
+            padding: 45px 50px;
+        }
+
+        .form-heading {
+            margin-bottom: 25px;
+        }
+
+        .form-heading h1 {
+            font-size: 29px;
+            color: #101D3A;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .register-form label {
+            display: block;
+            margin: 15px 0 7px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .register-form input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #DCE3EF;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #FAFBFE;
+            transition: 0.2s;
+        }
+
+        .register-form input:focus {
+            border-color: #2563EB;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+        }
+
+        .register-form button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #2563EB;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .register-form button:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        .flash-message {
+            background: #FEF2F2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+            padding: 11px 14px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 23px;
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .form-footer a,
+        .back-home {
+            color: #2563EB;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .form-footer a:hover,
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .register-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .register-info {
+                padding: 35px 28px;
+            }
+
+            .register-info h2 {
+                font-size: 25px;
+            }
+
+            .info-points {
+                margin-top: 20px;
+            }
+
+            .register-form-area {
+                padding: 35px 25px;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Career<span>Connect</span></div>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        </nav>
+    </header>
+
+    <section class="register-section">
+
+        <div class="register-wrapper">
+
+            <div class="register-info">
+                <div class="info-icon">🚀</div>
+
+                <h2>Start Building Your Future Today.</h2>
+
+                <p>
+                    Create your CareerConnect account and explore internship
+                    opportunities that help you grow your skills and career.
+                </p>
+
+                <div class="info-points">
+                    <div class="info-point">
+                        <span>✓</span> Discover internship opportunities
+                    </div>
+
+                    <div class="info-point">
+                        <span>✓</span> Apply for opportunities easily
+                    </div>
+
+                    <div class="info-point">
+                        <span>✓</span> Track your application status
+                    </div>
+
+                    <div class="info-point">
+                        <span>✓</span> Take the next step in your career
+                    </div>
+                </div>
+            </div>
+
+            <div class="register-form-area">
+
+                <div class="form-heading">
+                    <h1>Create Account</h1>
+                    <p>Join CareerConnect and begin your career journey.</p>
+                </div>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+                <form class="register-form" method="POST">
+
+                    <label>Full Name</label>
+                    <input
+                        type="text"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                    <label>Confirm Password</label>
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        id="confirm_password"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                    <button type="submit">Create My Account →</button>
+
+                </form>
+
+                <p class="form-footer">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Login</a>
+                </p>
+
+                <a href="{{ url_for('home') }}" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+        document.querySelector(".register-form").addEventListener("submit", function(event) {
+            const password = document.querySelector('[name="password"]').value;
+            const confirmPassword = document.getElementById("confirm_password").value;
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                alert("Passwords do not match!");
+            }
+        });
+    </script>
+
+</body>
+</html>

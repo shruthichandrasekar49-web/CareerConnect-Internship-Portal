@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #17233d;
+        }
+
+        .layout {
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            background: #111c32;
+            color: white;
+            padding: 28px 18px;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 38px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: #2563eb;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #aab8d0;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .nav-label {
+            color: #8291aa;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 14px;
+            color: #c4cee0;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .nav-link i {
+            width: 20px;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+            border-top: 1px solid #344158;
+            padding-top: 18px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 34px;
+            gap: 15px;
+        }
+
+        .breadcrumb {
+            color: #8290a8;
+            font-size: 12px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #e3ebff;
+            color: #2563eb;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+        }
+
+        .page-heading {
+            margin-bottom: 26px;
+        }
+
+        .eyebrow {
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #14213b;
+        }
+
+        .page-heading p {
+            color: #7c8ba5;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* ANALYTICS CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            min-height: 140px;
+            padding: 22px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 8px 22px rgba(30, 50, 90, .08);
+        }
+
+        .stat-card.blue {
+            background: linear-gradient(135deg, #2563eb, #4388ff);
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, #ed9b13, #f8bd39);
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #079b68, #25bd88);
+        }
+
+        .stat-card.red {
+            background: linear-gradient(135deg, #dc3d4b, #f16b73);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .stat-title {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(255,255,255,.2);
+            font-size: 17px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-caption {
+            margin-top: 5px;
+            font-size: 11px;
+            opacity: .85;
+        }
+
+        /* GENERAL PANELS */
+
+        .panel {
+            background: white;
+            border: 1px solid #e7ecf4;
+            border-radius: 15px;
+            padding: 23px;
+            margin-bottom: 23px;
+            box-shadow: 0 7px 24px rgba(30, 50, 90, .045);
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading i {
+            color: #2563eb;
+            font-size: 18px;
+        }
+
+        .panel-heading h2 {
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        /* SEARCH AND FILTER */
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            width: 100%;
+            min-width: 0;
+            height: 45px;
+            padding: 0 13px;
+            border: 1px solid #dce3ef;
+            border-radius: 9px;
+            background: #fff;
+            color: #33415d;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .filter-form input:focus,
+        .filter-form select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.09);
+        }
+
+        .primary-btn {
+            height: 45px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .reset-link {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        /* APPLICATION TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .applications-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .applications-table th {
+            background: #f3f6fc;
+            color: #52617b;
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 800;
+            border-bottom: 1px solid #e5eaf3;
+        }
+
+        .applications-table td {
+            padding: 15px 12px;
+            font-size: 12px;
+            color: #34415a;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .applications-table tr:hover td {
+            background: #f9fbff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .status.pending {
+            background: #fff2d5;
+            color: #b77908;
+        }
+
+        .status.approved {
+            background: #d9f8e9;
+            color: #07834f;
+        }
+
+        .status.rejected {
+            background: #ffe0e1;
+            color: #c8323c;
+        }
+
+        .update-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .status-select {
+            border: 1px solid #dce3ef;
+            border-radius: 7px;
+            padding: 7px;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #8290a8;
+            font-size: 13px;
+        }
+</style>
+</head>
+<style>
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: relative;
+                padding: 16px;
+            }
+
+            .brand {
+                padding-bottom: 18px;
+            }
+
+            .sidebar-bottom {
+                position: static;
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+                min-height: 120px;
+            }
+
+            .stat-number {
+                font-size: 25px;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                margin-bottom: 25px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+
+            <div>
+                <h2>CareerConnect</h2>
+                <p>Internship Management</p>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="{{ url_for('admin') }}" class="nav-link active">
+            <i class="fas fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="/" class="nav-link">
+            <i class="fas fa-house"></i>
+            Home Page
+        </a>
+
+        <a href="{{ url_for('internships') }}" class="nav-link">
+            <i class="fas fa-building"></i>
+            Internships
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('admin_logout') }}" class="nav-link">
+                <i class="fas fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                CareerConnect / <strong>Admin Dashboard</strong>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <span>Administrator</span>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <div class="eyebrow">
+                ADMINISTRATION
+            </div>
+
+            <h1>Dashboard Overview</h1>
+
+            <p>
+                Monitor applications and manage your internship platform.
+            </p>
+
+        </section>
+
+
+        <!-- ANALYTICS CARDS -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card blue">
+
+                <div class="stat-top">
+                    <span class="stat-title">Total Applications</span>
+                    <span class="stat-icon">
+                        <i class="fas fa-file-lines"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">
+                    {{ analytics.total }}
+                </div>
+
+                <div class="stat-caption">
+                    Applications received
+                </div>
+
+            </article>
+
+
+            <article class="stat-card orange">
+
+                <div class="stat-top">
+                    <span class="stat-title">Pending Review</span>
+                    <span class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">
+                    {{ analytics.pending }}
+                </div>
+
+                <div class="stat-caption">
+                    Waiting for a decision
+                </div>
+
+            </article>
+
+
+            <article class="stat-card green">
+
+                <div class="stat-top">
+                    <span class="stat-title">Approved</span>
+                    <span class="stat-icon">
+                        <i class="fas fa-circle-check"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">
+                    {{ analytics.approved }}
+                </div>
+
+                <div class="stat-caption">
+                    Successfully approved
+                </div>
+
+            </article>
+
+
+            <article class="stat-card red">
+
+                <div class="stat-top">
+                    <span class="stat-title">Rejected</span>
+                    <span class="stat-icon">
+                        <i class="fas fa-circle-xmark"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">
+                    {{ analytics.rejected }}
+                </div>
+
+                <div class="stat-caption">
+                    Applications rejected
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- APPLICATION ANALYTICS -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <i class="fas fa-chart-pie"></i>
+                <h2>Application Analytics</h2>
+            </div>
+
+            <div class="chart-layout">
+
+                <div
+                    class="donut-chart"
+                    id="applicationChart"
+                    data-pending="{{ analytics.pending }}"
+                    data-approved="{{ analytics.approved }}"
+                    data-rejected="{{ analytics.rejected }}"
+                >
+
+                    <div class="donut-center">
+                        <strong id="chartTotal">
+                            {{ analytics.total }}
+                        </strong>
+                        <span>Total</span>
+                    </div>
+
+                </div>
+
+                <div class="chart-legend">
+
+                    <div class="legend-item">
+                        <span class="legend-dot pending-dot"></span>
+                        <span>Pending</span>
+                        <strong>{{ analytics.pending }}</strong>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot approved-dot"></span>
+                        <span>Approved</span>
+                        <strong>{{ analytics.approved }}</strong>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot rejected-dot"></span>
+                        <span>Rejected</span>
+                        <strong>{{ analytics.rejected }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATION FILTERS -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <i class="fas fa-filter"></i>
+                <h2>Filter Applications</h2>
+            </div>
+
+            <form method="GET" action="{{ url_for('admin') }}"
+                  class="filter-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search student, email or internship..."
+                    value="{{ request.args.get('search', '') }}"
+                >
+
+                <select name="selected_status">
+                    <option value="">All Statuses</option>
+
+                    <option value="Pending"
+                        {% if request.args.get('selected_status') == 'Pending' %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="Approved"
+                        {% if request.args.get('selected_status') == 'Approved' %}selected{% endif %}>
+                        Approved
+                    </option>
+
+                    <option value="Rejected"
+                        {% if request.args.get('selected_status') == 'Rejected' %}selected{% endif %}>
+                        Rejected
+                    </option>
+                </select>
+
+                <select name="selected_internship">
+
+                    <option value="">All Internships</option>
+
+                    {% for internship_name in internship_options %}
+                    <option value="{{ internship_name }}"
+                        {% if request.args.get('selected_internship') == internship_name %}selected{% endif %}>
+                        {{ internship_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+
+            </form>
+
+            <div style="margin-top: 15px;">
+                <a href="{{ url_for('admin') }}" class="reset-link">
+                    <i class="fas fa-rotate-left"></i>
+                    Clear Filters
+                </a>
+            </div>
+
+        </section>
+        <!-- APPLICATIONS TABLE -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <i class="fas fa-users"></i>
+                <h2>Student Applications</h2>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="applications-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>STUDENT NAME</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>INTERNSHIP</th>
+                            <th>APPLIED DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <td>#{{ application.id }}</td>
+
+                            <td>
+                                <strong>{{ application.fullname }}</strong>
+                            </td>
+
+                            <td>{{ application.email }}</td>
+
+                            <td>{{ application.phone }}</td>
+
+                            <td>{{ application.internship }}</td>
+
+                            <td>{{ application.applied_at }}</td>
+
+                            <td>
+                                {% if application.status == 'Approved' %}
+                                    <span class="status approved">Approved</span>
+                                {% elif application.status == 'Rejected' %}
+                                    <span class="status rejected">Rejected</span>
+                                {% else %}
+                                    <span class="status pending">Pending</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for('update_status', application_id=application.id) }}">
+
+                                    <select name="status" class="status-select" required>
+
+                                        <option value="Pending"
+                                            {% if application.status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="Approved"
+                                            {% if application.status == 'Approved' %}selected{% endif %}>
+                                            Approved
+                                        </option>
+
+                                        <option value="Rejected"
+                                            {% if application.status == 'Rejected' %}selected{% endif %}>
+                                            Rejected
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit" class="update-btn">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                <i class="fas fa-folder-open"></i>
+                                <br><br>
+                                No applications found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer style="
+            text-align:center;
+            color:#8793a8;
+            font-size:12px;
+            padding:20px 0;
+        ">
+            © 2026 CareerConnect. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- DONUT CHART STYLES -->
+
+<style>
+
+    .chart-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 65px;
+        padding: 10px 0 15px;
+    }
+
+    .donut-chart {
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        position: relative;
+        background: conic-gradient(
+            #e5eaf3 0deg 360deg
+        );
+    }
+
+    .donut-chart::before {
+        content: "";
+        position: absolute;
+        width: 125px;
+        height: 125px;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .donut-center {
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .donut-center strong {
+        font-size: 29px;
+        color: #17233d;
+    }
+
+    .donut-center span {
+        font-size: 12px;
+        color: #8793a8;
+        margin-top: 3px;
+    }
+
+    .chart-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 180px;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: #52617b;
+        font-size: 13px;
+    }
+
+    .legend-item strong {
+        margin-left: auto;
+        color: #17233d;
+    }
+
+    .legend-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+    }
+
+    .pending-dot {
+        background: #e99a16;
+    }
+
+    .approved-dot {
+        background: #16a36a;
+    }
+
+    .rejected-dot {
+        background: #e34b55;
+    }
+
+    @media (max-width: 700px) {
+        .chart-layout {
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .chart-legend {
+            width: 100%;
+        }
+    }
+
+</style>
+
+
+<!-- CHART JAVASCRIPT -->
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const chart = document.getElementById("applicationChart");
+
+        if (!chart) {
+            return;
+        }
+
+        const pending = Number(chart.dataset.pending) || 0;
+        const approved = Number(chart.dataset.approved) || 0;
+        const rejected = Number(chart.dataset.rejected) || 0;
+
+        const total = pending + approved + rejected;
+
+        const totalElement = document.getElementById("chartTotal");
+
+        if (totalElement) {
+            totalElement.textContent = total;
+        }
+
+        if (total === 0) {
+
+            chart.style.background =
+                "conic-gradient(#e5eaf3 0deg 360deg)";
+
+            return;
+        }
+
+        const pendingDegrees = (pending / total) * 360;
+        const approvedDegrees = (approved / total) * 360;
+
+        const approvedEnd = pendingDegrees + approvedDegrees;
+
+        chart.style.background = `
+            conic-gradient(
+                #e99a16 0deg ${pendingDegrees}deg,
+                #16a36a ${pendingDegrees}deg ${approvedEnd}deg,
+                #e34b55 ${approvedEnd}deg 360deg
+            )
+        `;
+
+    });
+
+</script>
+
+</body>
+</html>

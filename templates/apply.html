@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply for Internship | CareerConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 45px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f7fb;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #172554;
+        }
+
+        /* MAIN LAYOUT */
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            align-items: stretch;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid #e5eaf2;
+            box-shadow: 0 18px 55px rgba(15, 23, 42, 0.09);
+        }
+
+        /* LEFT PANEL */
+
+        .info-panel {
+            padding: 48px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(145deg, #101d3a, #173d79 65%, #2563eb);
+            color: #ffffff;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #93c5fd;
+        }
+
+        .info-content {
+            margin: 65px 0;
+        }
+
+        .info-tag {
+            display: inline-block;
+            padding: 8px 13px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.10);
+            color: #dbeafe;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .info-content h1 {
+            color: #ffffff;
+            font-size: 35px;
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .info-content h1 span {
+            color: #93c5fd;
+        }
+
+        .info-content > p {
+            color: #dbeafe;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            margin-top: 32px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #eff6ff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .benefit-icon {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.13);
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .panel-footer {
+            color: #bfdbfe;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* FORM PANEL */
+
+        .form-panel {
+            padding: 45px 42px;
+            background: #ffffff;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading .section-tag {
+            color: #2563eb;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            margin-bottom: 11px;
+        }
+
+        .form-heading h2 {
+            color: #101d3a;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* FORM FIELDS */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .required-star {
+            color: #dc2626;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-height: 47px;
+            padding: 12px 14px;
+            border: 1px solid #dbe3ee;
+            border-radius: 9px;
+            outline: none;
+            background: #f8fafc;
+            color: #172554;
+            font-family: inherit;
+            font-size: 12px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+            background: #ffffff;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input[readonly] {
+            background: #eff4fb;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .form-group textarea {
+            min-height: 105px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .field-hint {
+            margin-top: 7px;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 7px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(37, 99, 235, 0.20);
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 22px;
+            color: #64748b;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+        .privacy-note {
+            margin-top: 24px;
+            padding: 12px;
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            border-radius: 9px;
+            color: #166534;
+            font-size: 10px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+            body {
+                padding: 22px 14px;
+            }
+
+            .page-wrapper {
+                max-width: 550px;
+                grid-template-columns: 1fr;
+            }
+
+            .info-panel {
+                padding: 30px 27px;
+            }
+
+            .info-content {
+                margin: 35px 0 25px;
+            }
+
+            .info-content h1 {
+                font-size: 29px;
+            }
+
+            .benefits {
+                gap: 12px;
+                margin-top: 23px;
+            }
+
+            .panel-footer {
+                margin-top: 25px;
+            }
+
+            .form-panel {
+                padding: 32px 25px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .form-panel {
+                padding: 27px 18px;
+            }
+
+            .form-heading h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- LEFT INFORMATION PANEL -->
+
+        <section class="info-panel">
+
+            <div class="brand">
+                Career<span>Connect.</span>
+            </div>
+
+            <div class="info-content">
+
+                <p class="info-tag">YOUR CAREER STARTS HERE</p>
+
+                <h1>
+                    Take the First Step Towards Your <span>Dream Career.</span>
+                </h1>
+
+                <p>
+                    Every great career begins with an opportunity.
+                    Complete your application and take one step closer
+                    to gaining real-world experience.
+                </p>
+
+                <div class="benefits">
+
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        Discover career opportunities
+                    </div>
+
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        Build practical experience
+                    </div>
+
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        Move towards your career goals
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="panel-footer">
+                © 2026 CareerConnect. Connecting students with opportunities.
+            </p>
+
+        </section>
+
+        <!-- APPLICATION FORM -->
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+
+                <p class="section-tag">APPLICATION FORM</p>
+
+                <h2>Apply for Internship</h2>
+
+                <p>
+                    Fill in your details carefully to submit your application.
+                    Fields marked with * are required.
+                </p>
+
+            </div>
+
+            <form action="{{ url_for('apply') }}" method="POST">
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="fullname">
+                        Full Name <span class="required-star">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        value="{{ student_name }}"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address <span class="required-star">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ student_email }}"
+                        readonly
+                        required
+                    >
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number <span class="required-star">*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your 10-digit phone number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        minlength="10"
+                        inputmode="numeric"
+                        title="Enter a valid 10-digit phone number"
+                        required
+                    >
+
+                    <p class="field-hint">
+                        Enter a valid 10-digit mobile number.
+                    </p>
+
+                </div>
+
+                <!-- INTERNSHIP -->
+
+                <div class="form-group">
+
+                    <label for="internship">
+                        Select Internship <span class="required-star">*</span>
+                    </label>
+
+                    <select id="internship" name="internship" required>
+
+                        <option value="">Choose Internship</option>
+
+                        {% for item in internships %}
+
+                        <option
+                            value="{{ item.title }}"
+                            {% if selected_internship and item.id == selected_internship.id %}selected{% endif %}
+                        >
+                            {{ item.title }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- SKILLS -->
+
+                <div class="form-group">
+
+                    <label for="skills">
+                        Your Skills <span class="required-star">*</span>
+                    </label>
+
+                    <textarea
+                        id="skills"
+                        name="skills"
+                        placeholder="Example: Python, Java, HTML, CSS, SQL..."
+                        required
+                    ></textarea>
+
+                    <p class="field-hint">
+                        Mention your technical skills and relevant knowledge.
+                    </p>
+
+                </div>
+
+                <!-- SUBMIT -->
+
+                <button type="submit" class="submit-btn">
+                    Submit Application →
+                </button>
+
+            </form>
+
+            <div class="privacy-note">
+                🔒 Your application details will be submitted securely.
+            </div>
+
+            <a href="{{ url_for('internships') }}" class="back-link">
+                ← Back to Internships
+            </a>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

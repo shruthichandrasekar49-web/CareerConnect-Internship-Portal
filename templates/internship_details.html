@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ internship.title }} | CareerConnect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #f5f7fb;
+            color: #172554;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            min-height: 76px;
+            padding: 0 7%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 3px 18px rgba(15, 23, 42, 0.06);
+            position: relative;
+            z-index: 5;
+        }
+
+        .navbar .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #101d3a;
+            letter-spacing: -1px;
+        }
+
+        .navbar .logo span {
+            color: #2563eb;
+        }
+
+        .navbar nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .navbar nav a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .navbar nav a:hover,
+        .navbar nav a.active {
+            color: #2563eb;
+        }
+
+        /* HERO */
+
+        .details-hero {
+            padding: 55px 7% 85px;
+            background: linear-gradient(120deg, #101d3a, #173d79 60%, #2563eb);
+            color: white;
+        }
+
+        .details-hero-content {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .details-tag {
+            display: inline-block;
+            padding: 8px 14px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.10);
+            color: #dbeafe;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .details-hero h1 {
+            color: #ffffff;
+            font-size: clamp(30px, 5vw, 43px);
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .details-company {
+            color: #bfdbfe;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+
+        .details-section {
+            max-width: 1000px;
+            margin: -45px auto 75px;
+            padding: 0 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .details-card {
+            padding: 38px;
+            background: #ffffff;
+            border: 1px solid #e5eaf2;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.09);
+        }
+
+        .overview-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .overview-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .overview-heading h2 {
+            color: #101d3a;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .overview-heading p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .details-divider {
+            height: 1px;
+            background: #e9eef5;
+            margin: 25px 0;
+        }
+
+        /* INFORMATION ITEMS */
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px 0;
+        }
+
+        .detail-item:not(:last-of-type) {
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .detail-item-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        .detail-item-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .detail-heading {
+            color: #101d3a;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .detail-text {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        /* BOTTOM MESSAGE */
+
+        .details-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 25px;
+            padding: 17px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+        }
+
+        .details-note span {
+            font-size: 19px;
+        }
+
+        .details-note p {
+            color: #1e40af;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* BUTTONS */
+
+        .details-actions {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .apply-action {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #2563eb;
+        }
+
+        .apply-action:hover {
+            background: #1d4ed8;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .back-action {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .back-action:hover {
+            background: #e2e8f0;
+        }
+
+        /* FOOTER */
+
+        .cc-footer {
+            padding: 30px 7%;
+            background: #101d3a;
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        .cc-footer p {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .cc-footer span {
+            color: #60a5fa;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 16px 5%;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .navbar nav {
+                width: 100%;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .navbar nav a {
+                font-size: 12px;
+            }
+
+            .details-hero {
+                padding: 45px 6% 75px;
+            }
+
+            .details-hero h1 {
+                font-size: 30px;
+            }
+
+            .details-company {
+                font-size: 14px;
+            }
+
+            .details-section {
+                margin-top: -35px;
+                padding: 0 15px;
+            }
+
+            .details-card {
+                padding: 23px 19px;
+                border-radius: 15px;
+            }
+
+            .overview-heading h2 {
+                font-size: 18px;
+            }
+
+            .detail-item {
+                gap: 11px;
+            }
+
+            .detail-text {
+                font-size: 13px;
+            }
+
+            .details-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">Career<span>Connect</span></div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('internships') }}" class="active">Internships</a>
+            <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="details-hero">
+
+        <div class="details-hero-content">
+
+            <p class="details-tag">INTERNSHIP OPPORTUNITY</p>
+
+            <h1>{{ internship.title }}</h1>
+
+            <p class="details-company">
+                🏢 {{ internship.company }}
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- DETAILS SECTION -->
+
+    <section class="details-section">
+
+        <div class="details-card">
+
+            <div class="overview-heading">
+
+                <div class="overview-icon">📋</div>
+
+                <div>
+                    <h2>Internship Overview</h2>
+                    <p>Everything you need to know about this opportunity.</p>
+                </div>
+
+            </div>
+
+            <div class="details-divider"></div>
+
+            <!-- LOCATION -->
+
+            <div class="detail-item">
+
+                <div class="detail-item-icon">📍</div>
+
+                <div class="detail-item-content">
+
+                    <h3 class="detail-heading">Location</h3>
+
+                    <p class="detail-text">
+                        {{ internship.location }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="detail-item">
+
+                <div class="detail-item-icon">📝</div>
+
+                <div class="detail-item-content">
+
+                    <h3 class="detail-heading">Internship Description</h3>
+
+                    <p class="detail-text">
+                        {{ internship.description }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ELIGIBILITY -->
+
+            <div class="detail-item">
+
+                <div class="detail-item-icon">🎯</div>
+
+                <div class="detail-item-content">
+
+                    <h3 class="detail-heading">Eligibility Requirements</h3>
+
+                    <p class="detail-text">
+                        {{ internship.eligibility }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="details-note">
+
+                <span>💡</span>
+
+                <p>
+                    Interested in this opportunity? Review the internship
+                    details carefully and apply to take the next step
+                    towards your career goals.
+                </p>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="details-actions">
+
+                <a
+                    href="{{ url_for('apply', internship_id=internship.id) }}"
+                    class="action-btn apply-action"
+                >
+                    Apply Now →
+                </a>
+
+                <a
+                    href="{{ url_for('internships') }}"
+                    class="action-btn back-action"
+                >
+                    ← Back to Internships
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="cc-footer">
+
+        <p>
+            © 2026 <span>CareerConnect</span>. All Rights Reserved.
+            Connecting students with opportunities.
+        </p>
+
+    </footer>
+
+</body>
+</html>
