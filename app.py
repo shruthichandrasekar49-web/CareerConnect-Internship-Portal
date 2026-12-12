@@ -12,6 +12,7 @@ load_dotenv()
 # SECURITY SETTINGS
 SECRET_KEY = os.getenv("SECRET_KEY")
 DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = int(os.getenv("DB_PORT", "3306"))
 DB_USER = os.getenv("DB_USER", "root")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_NAME = os.getenv("DB_NAME", "careerconnect_db")
@@ -46,6 +47,7 @@ app.secret_key = SECRET_KEY
 # DATABASE SETTINGS
 db = mysql.connector.connect(
     host=DB_HOST,
+    port=DB_PORT,
     user=DB_USER,
     password=DB_PASSWORD,
     database=DB_NAME
