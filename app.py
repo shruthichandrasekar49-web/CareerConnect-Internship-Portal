@@ -104,7 +104,7 @@ def register():
             cursor = get_cursor()
 
             cursor.execute(
-                "SELECT id FROM Students WHERE email = %s",
+                "SELECT id FROM students WHERE email = %s",
                 (email,)
             )
 
@@ -115,7 +115,7 @@ def register():
             hashed_password = generate_password_hash(password)
 
             cursor.execute(
-                """INSERT INTO Students
+                """INSERT INTO students
                 (full_name, email, password)
                 VALUES (%s, %s, %s)""",
                 (full_name, email, hashed_password)
@@ -154,7 +154,7 @@ def login():
             cursor = get_cursor()
 
             cursor.execute(
-                "SELECT id, full_name, password FROM Students WHERE email = %s",
+                "SELECT id, full_name, password FROM students WHERE email = %s",
                 (email,)
             )
 
@@ -225,7 +225,7 @@ def student_dashboard():
         cursor = get_cursor(dictionary=True)
 
         cursor.execute(
-            """SELECT * FROM Applications
+            """SELECT * FROM applications
             WHERE email = %s
             ORDER BY id DESC""",
             (session["student_email"],)
@@ -258,7 +258,10 @@ def internships():
     try:
         cursor = get_cursor(dictionary=True)
 
-        cursor.execute("SELECT * FROM Internships ORDER BY id DESC")
+        cursor.execute(
+            "SELECT * FROM internships ORDER BY id DESC"
+        )
+
         internship_list = cursor.fetchall()
 
     except Error as e:
@@ -286,7 +289,7 @@ def internship_details(internship_id):
         cursor = get_cursor(dictionary=True)
 
         cursor.execute(
-            "SELECT * FROM Internships WHERE id = %s",
+            "SELECT * FROM internships WHERE id = %s",
             (internship_id,)
         )
 
@@ -333,7 +336,7 @@ def apply():
 
         if request.method == "GET":
 
-            cursor.execute("SELECT * FROM Internships")
+            cursor.execute("SELECT * FROM internships")
             internship_list = cursor.fetchall()
 
             selected_id = request.args.get("internship_id", type=int)
@@ -341,7 +344,7 @@ def apply():
 
             if selected_id:
                 cursor.execute(
-                    "SELECT * FROM Internships WHERE id = %s",
+                    "SELECT * FROM internships WHERE id = %s",
                     (selected_id,)
                 )
                 selected_internship = cursor.fetchone()
@@ -370,7 +373,7 @@ def apply():
             return redirect(url_for("internships"))
 
         cursor.execute(
-            "SELECT id FROM Internships WHERE title = %s",
+            "SELECT id FROM internships WHERE title = %s",
             (internship,)
         )
 
@@ -381,7 +384,7 @@ def apply():
             return redirect(url_for("internships"))
 
         cursor.execute(
-            """SELECT id FROM Applications
+            """SELECT id FROM applications
             WHERE email = %s AND internship = %s""",
             (email, internship)
         )
@@ -393,7 +396,7 @@ def apply():
             return redirect(url_for("student_dashboard"))
 
         cursor.execute(
-            """INSERT INTO Applications
+            """INSERT INTO applications
             (fullname, email, phone, internship, skills)
             VALUES (%s, %s, %s, %s, %s)""",
             (fullname, email, phone, internship, skills)
@@ -478,7 +481,7 @@ def update_status(application_id):
         cursor = get_cursor()
 
         cursor.execute(
-            "UPDATE Applications SET status = %s WHERE id = %s",
+            "UPDATE applications SET status = %s WHERE id = %s",
             (status, application_id)
         )
 
@@ -545,7 +548,7 @@ def admin():
             where_clause = " WHERE " + " AND ".join(conditions)
 
         cursor.execute(
-            "SELECT * FROM Applications"
+            "SELECT * FROM applications"
             + where_clause
             + " ORDER BY id DESC",
             tuple(values)
@@ -570,7 +573,7 @@ def admin():
                     CASE WHEN status = 'Rejected' THEN 1 ELSE 0 END
                 ), 0) AS rejected
 
-            FROM Applications
+            FROM applications
             """
         )
 
@@ -579,7 +582,7 @@ def admin():
         cursor.execute(
             """
             SELECT DISTINCT internship
-            FROM Applications
+            FROM applications
             WHERE internship IS NOT NULL
             AND internship != ''
             ORDER BY internship
